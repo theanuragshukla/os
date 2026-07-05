@@ -1,16 +1,9 @@
-ORG 0x7C00
+ORG 0x0
 BITS 16
 
-main:
-	mov ax, 0
-	mov ds, ax
-	mov es, ax
-	mov ss, ax
-
-	mov sp, 0x7C00
+start:
 	mov si, os_boot_msg
 	call print
-
 	hlt
 
 halt:
@@ -39,6 +32,3 @@ done_print:
 	ret
 	
 os_boot_msg: DB "Hello world from my kernel!", 0x0D, 0x0A, 0
-	
-TIMES 510-($-$$) DB 0
-DW 0AA55h

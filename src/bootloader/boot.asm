@@ -73,14 +73,13 @@ lba2chs:
 	;Cylinder = (LBA/SectorsPerTrack)/NumHeads
 	;Head = (LBA/SectorsPerTrack) mod NumHeads
 
-	DIV word [bdb_sectors_per_track]
 	DIV word [bdb_heads]
 	; head
 	MOV dh, dl
 
-	; cylinder [move to top 8 bits, then need to shift]
+	; cylinder [move to top 6 bits, then need to shift]
 	MOV ch, al 
-	SHL ch, 2
+	SHL ch, 6
 	; sector needs 10 bits, can't MOV, so just OR
 	OR cl, ah
 
